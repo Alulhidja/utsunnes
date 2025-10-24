@@ -8,7 +8,7 @@
                 align-items: center;
                 min-height: 100vh;
                 background-size: cover;
-                background-image: url("https://cdn.arstechnica.net/wp-content/uploads/2023/06/bliss-update-1440x960.jpg");
+                background-image: url("https://cdn.arstechnica.net/wp-content/uploads/2023/06/bliss-update-1440x960.jpg  ");
                 font-family: Arial, Helvetica, sans-serif;
                 margin: 0;
                 padding: 20px;
@@ -34,6 +34,16 @@
                 padding: 15px;
                 margin-bottom: 20px;
                 border: 1px solid #c3e6cb;
+                border-radius: 5px;
+                text-align: center;
+                font-weight: bold;
+            }
+            .error-message{
+                background-color: #f8d7da;
+                color: #721c24;
+                padding: 15px;
+                margin-bottom: 20px;
+                border: 1px solid #f5c6cb;
                 border-radius: 5px;
                 text-align: center;
                 font-weight: bold;
@@ -80,13 +90,63 @@
             <h1>Data Registrasi User</h1>
             
             <?php if (isset($_POST['submit'])): ?>
-                <div class="success-message">
-                    Registrasi Berhasil!
-                </div>
-                
-                <div class="back-button">
-                    <a href="index.html">Kembali ke Form Registrasi</a>
-                </div>
+                <?php
+                $nama_depan = $_POST['nama_depan'] ?? '';
+                $nama_belakang = $_POST['nama_belakang'] ?? '';
+                $asal_kota = $_POST['asal_kota'] ?? '';
+                $umur = isset($_POST['umur']) ? (int)$_POST['umur'] : 0;
+                $login_error = false;
+
+                // Cek apakah umur kurang dari 10
+                if ($umur < 10) {
+                    $login_error = true;
+                }
+                ?>
+
+                <?php if ($login_error): ?>
+                    <div class="error-message">
+                        Login Error
+                    </div>
+                    <div class="back-button">
+                        <a href="index.html">Kembali ke Form Registrasi</a>
+                    </div>
+                <?php else: ?>
+                    <div class="success-message">
+                        Registrasi Berhasil!
+                    </div>
+
+                    <!-- Tabel sesuai soal -->
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Lengkap</th>
+                                <th>Umur</th>
+                                <th>Asal Kota</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                            $nama_lengkap = htmlspecialchars($nama_depan . ' ' . $nama_belakang);
+                            $kota = strtoupper(htmlspecialchars($asal_kota));
+                            for ($i = 2; $i <= $umur; $i += 2) {
+                                if ($i == 4 || $i == 8) continue;
+                                echo "<tr>";
+                                echo "<td>" . $i . "</td>";
+                                echo "<td>" . $nama_lengkap . "</td>";
+                                echo "<td>" . $umur . " tahun</td>";
+                                echo "<td>" . $kota . "</td>";
+                                echo "</tr>";
+                            }
+                            ?>
+                        </tbody>
+                    </table>
+
+                    <div class="back-button">
+                        <a href="index.html">Kembali ke Form Registrasi</a>
+                    </div>
+                <?php endif; ?>
+
             <?php else: ?>
                 <div style="text-align: center; color: #dc3545; padding: 20px;">
                     <h3>Error: Data tidak ditemukan</h3>
